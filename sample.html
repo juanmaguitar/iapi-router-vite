@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Interactivity API</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <script type="module" src="main.js"></script>
+  </head>
+  <body>
+    <div data-wp-interactive data-wp-router-region="title">
+      <h1>Page: Sample</h1>
+      <a href="/">Home (server-side navigation)</a>
+    </div>
+
+    <!-- wp:my-plugin/some-block -->
+    <div
+      data-wp-interactive="myPlugin"
+      data-wp-router-region="myPlugin/someBlock"
+      data-wp-context='{ "isOpen": false }'
+      data-wp-watch="callbacks.logIsOpen"
+    >
+      <button
+        data-wp-key="toggle"
+        data-wp-on--click="actions.toggle"
+        data-wp-bind--aria-expanded="context.isOpen"
+        aria-controls="content"
+      >
+        Click me! (<span data-wp-text="state.count"></span>)
+      </button>
+      <button
+        data-wp-key="navigate"
+        data-wp-on--click="actions.navigate"
+        data-navigate-target="/"
+      >
+        Home (client-side navigation)
+      </button>
+
+      <p id="content" data-wp-bind--hidden="!context.isOpen">
+        Hello from an interactive block!
+      </p>
+    </div>
+    <!-- /wp:my-plugin/some-block -->
+  </body>
+</html>

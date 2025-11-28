@@ -1,0 +1,20 @@
+{
+  "name": "vite-starter",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "@preact/preset-vite": "^2.10.2",
+    "vite": "^7.2.4",
+    "vite-plugin-externalize-dependencies": "^1.0.1"
+  },
+  "dependencies": {
+    "@wordpress/interactivity": "^6.35.0",
+    "@wordpress/interactivity-router": "^2.35.0"
+  }
+}
